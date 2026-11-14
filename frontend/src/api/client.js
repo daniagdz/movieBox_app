@@ -6,7 +6,7 @@ function getCookie(name) {
         return null
     }
 
-    const value = found.split('=')[1]
+    const value = found.slice('=')[1]
     return decodeURIComponent(value)
 }
 
@@ -21,13 +21,22 @@ export async function request(path, { method = 'GET', body } = {}) {
         credentials: 'same-origin',
         headers: {
             Accept: 'application/json',
-            ...(body && { ' Content-Type': 'application/json' }),
+            ...(body && { 'Content-Type': 'application/json' }),
             ...(method !== 'GET' && { 'X-XSRF-TOKEN': getCookie('XSRF-TOKEN') }),
         },
         body: body ? JSON.stringify(body) : undefined,
     })
 
     const data = response.status === 204 ? null : await response.json().catch(() => null)
+
+    if (!response.ok) {
+        const error = new Error(data?.message || 'Ocurrió un error en el servidor')
+        error.status = response.status
+        error.errors = data?.errors || {} // errores de validación, campo por campo (422)
+        throw error
+    }
+
+    /*
     if (!data) {
         throw { status: response.status, data }
     }
@@ -52,5 +61,8 @@ export async function request(path, { method = 'GET', body } = {}) {
     if (!response.ok) {
         throw new Error(data?.message || "Ocurrió un error en el servidor");
     }
+    */
+
     return data
+
 }
