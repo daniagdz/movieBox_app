@@ -45,6 +45,20 @@ export default function MovieDetail() {
     const director = movie.credits?.crew?.find((p) => p.job === 'Director')
     const actors = movie.credits?.cast?.slice(0, 8) ?? []
 
+    //actualizamos el rating medio cuando un user mete su valoracion
+    const handleStateChange = (newState) => {
+        setData((prev) =>{
+            if(!prev){
+                return prev
+            }
+
+            return{
+                ...prev,
+                users_rating: newState.users_rating ?? prev.users_rating
+            }
+        })
+    }
+
     return (
         <article>
             {movie.poster_path && <img src={POSTER + movie.poster_path} alt={movie.title} />}
@@ -59,8 +73,11 @@ export default function MovieDetail() {
             {director && <p>Dirigida por {director.name}</p>}
 
             <p>{movie.overview || 'Sin sinopsis disponible.'}</p>
-            
-            <MovieActions tmdbId={tmdbId} />
+
+            <MovieActions 
+                tmdbId={tmdbId} 
+                onStateChange={handleStateChange} 
+            />
 
             <section>
                 <h2>Valoraciones</h2>

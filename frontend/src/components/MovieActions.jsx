@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getMovieState, updateMovieState } from '../api/movies'
 
-export default function MovieActions({ tmdbId }) {
+export default function MovieActions({ tmdbId, onStateChange }) {
     const [state, setState] = useState(null)
     const [saving, setSaving] = useState(false)
     const [error, setError] = useState(null)
@@ -24,15 +24,28 @@ export default function MovieActions({ tmdbId }) {
 
     }, [tmdbId])
 
-    const change = async (changes) => {
-        setSaving(true)
-        setError(null)
 
+    const change = async (changes) => {
+
+        const prevState = {...state}
+
+        setState((prev) => ({
+            ...prev, 
+            ...changes
+        }))
+        //setSaving(true) -> esta linea relantiza el cambio visual de los estados
+        setError(null)
+      
         try {
             const data = await updateMovieState(tmdbId, changes)
             setState(data.state)
 
+            if(onStateChange){
+                onStateChange(data)
+            }
+
         } catch (err) {
+            setState(prevState)
             setError(err.errors?.rating?.[0] ?? err.message)
 
         } finally {

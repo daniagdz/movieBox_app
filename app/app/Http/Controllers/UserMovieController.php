@@ -77,7 +77,11 @@ class UserMovieController extends Controller
         if (! $isWatched && ! $isLiked && ! $isWatchlisted && ! $hasRating && ! $hasReview) {
             $user->movies()->detach($movie->id);
 
-            return response()->json(['movie' => new MovieResource($movie), 'state' => $this->emptyState()]);
+            return response()->json([
+                'movie' => new MovieResource($movie), 
+                'state' => $this->emptyState(),
+                'users_rating' => $movies->getUsersRating($tmdbId),
+            ]);
         }
 
         return response()->json([
@@ -89,6 +93,7 @@ class UserMovieController extends Controller
                 'rating' => $pivot->rating,
                 'review' => $pivot->review,
             ],
+            'users_rating' => $movies->getUsersRating($tmdbId),
         ]);
     }
 
