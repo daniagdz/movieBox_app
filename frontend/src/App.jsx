@@ -5,6 +5,7 @@ import Register from './pages/Register'
 import Home from './pages/Home'
 import Search from './pages/Search'
 import Layout from './components/Layout'
+import MovieDetail from './pages/MovieDetail'
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/search" element={<Search />} />
+          <Route path="/movie/:tmdbId" element={<MovieDetail />} />
         </Route>
       </Route>
     </Routes>
