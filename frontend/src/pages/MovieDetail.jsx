@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { getMovie } from '../api/movies'
 import MovieActions from '../components/MovieActions'
+import AddToList from '../components/AddToList'
 
 const POSTER = 'https://image.tmdb.org/t/p/w500'
 
@@ -47,12 +48,12 @@ export default function MovieDetail() {
 
     //actualizamos el rating medio cuando un user mete su valoracion
     const handleStateChange = (newState) => {
-        setData((prev) =>{
-            if(!prev){
+        setData((prev) => {
+            if (!prev) {
                 return prev
             }
 
-            return{
+            return {
                 ...prev,
                 users_rating: newState.users_rating ?? prev.users_rating
             }
@@ -74,9 +75,13 @@ export default function MovieDetail() {
 
             <p>{movie.overview || 'Sin sinopsis disponible.'}</p>
 
-            <MovieActions 
-                tmdbId={tmdbId} 
-                onStateChange={handleStateChange} 
+            <MovieActions
+                tmdbId={tmdbId}
+                onStateChange={handleStateChange}
+            />
+
+            <AddToList
+                tmdbId={tmdbId}
             />
 
             <section>

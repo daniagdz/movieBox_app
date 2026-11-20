@@ -6,6 +6,10 @@ import Home from './pages/Home'
 import Search from './pages/Search'
 import Layout from './components/Layout'
 import MovieDetail from './pages/MovieDetail'
+import Library from './pages/Library'
+import Lists from './pages/Lists'
+import ListDetail from './pages/ListDetail'
+
 
 export default function App() {
   return (
@@ -17,6 +21,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/search" element={<Search />} />
           <Route path="/movie/:tmdbId" element={<MovieDetail />} />
+          <Route path="/library" element={<Library />} />
+          <Route path="/lists" element={<Lists />} />
+          <Route path="/lists/:id" element={<ListDetail />} />
         </Route>
       </Route>
     </Routes>

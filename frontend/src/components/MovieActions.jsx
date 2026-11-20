@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getMovieState, updateMovieState } from '../api/movies'
 
 export default function MovieActions({ tmdbId, onStateChange }) {
     const [state, setState] = useState(null)
-    const [saving, setSaving] = useState(false)
     const [error, setError] = useState(null)
 
     useEffect(() => {
@@ -25,7 +24,14 @@ export default function MovieActions({ tmdbId, onStateChange }) {
     }, [tmdbId])
 
 
+    const isSaving = useRef(false)
     const change = async (changes) => {
+
+        //comprobamos si hay peticion en curso (control de N clics)
+        if(isSaving.current){
+            return
+        }
+        isSaving.current = true
 
         const prevState = {...state}
 
@@ -46,10 +52,10 @@ export default function MovieActions({ tmdbId, onStateChange }) {
 
         } catch (err) {
             setState(prevState)
-            setError(err.errors?.rating?.[0] ?? err.message)
+            setError(err.errors?.rating?.[0] ?? "No se ha podido guardar el cambio")
 
         } finally {
-            setSaving(false)
+            isSaving.current =  false
         }
     }
 
@@ -63,24 +69,24 @@ export default function MovieActions({ tmdbId, onStateChange }) {
         <section>
             <h2>Tu estado</h2>
 
-            <button disabled={saving} aria-pressed={state.watched}
+            <button  aria-pressed={state.watched}
                 onClick={() => change({ watched: !state.watched })}>
                 {state.watched ? '✓ Vista' : 'Marcar como vista'}
             </button>
 
-            <button disabled={saving} aria-pressed={state.liked}
+            <button  aria-pressed={state.liked}
                 onClick={() => change({ liked: !state.liked })}>
                 {state.liked ? '♥ Me gusta' : 'Me gusta'}
             </button>
 
-            <button disabled={saving} aria-pressed={state.watchlisted}
+            <button aria-pressed={state.watchlisted}
                 onClick={() => change({ watchlisted: !state.watchlisted })}>
                 {state.watchlisted ? '✓ En pendientes' : 'Añadir a pendientes'}
             </button>
 
             <div>
                 <label htmlFor="rating">Tu nota: </label>
-                <select id="rating" disabled={saving} value={state.rating ?? ''}
+                <select id="rating"  value={state.rating ?? ''}
                     onChange={(e) => change({ rating: e.target.value ? Number(e.target.value) : null })}>
                     <option value="">Sin nota</option>
                     {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (

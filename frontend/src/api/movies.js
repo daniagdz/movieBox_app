@@ -14,3 +14,7 @@ export const getMovieState = (tmdbId, signal) =>
 
 export const updateMovieState = (tmdbId, changes) =>
     request(`/api/movies/${tmdbId}/state`, {method: 'PATCH', body: changes})
+
+
+export const getLibrary = (state, page=1, signal) => 
+    request(`/api/movies?state=${state}&page=${page}`, {signal})

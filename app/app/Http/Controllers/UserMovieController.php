@@ -100,7 +100,7 @@ class UserMovieController extends Controller
 
     /*
     con '$request->user()' accedemos directamente al user que hace la peticion gracias a
-        su token. Evitaríamos usar el tipico User::findId($id)
+        la cookie de sesion creada por Sanctum. Evitaríamos usar el tipico User::findId($id)
     */
     public function show(Request $request, int $tmdbId): JsonResponse
     {
