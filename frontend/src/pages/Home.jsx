@@ -1,13 +1,71 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import {Link} from 'react-router-dom'
+import { getLibrary } from '../api/movies'
+import { getLists } from '../api/lists'
+import MovieRow from '../components/MovieRow'
 
 export default function Home() {
-  const { user, logout } = useAuth()
+  const { user } = useAuth()
+  const [watched, setWatched] = useState([])
+  const [watchlist, setWatchlist] = useState([])
+  const [lists, setLists] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+
+  useEffect(() => {
+    const abortContr = new AbortController()
+    const { signal } = abortContr
+
+    //hacemos 3 peticiones en paralelo
+    Promise.all([
+      getLibrary('watched', 1, signal),
+      getLibrary('watchlisted', 1, signal),
+      getLists(signal),
+    ])
+      .then(([w, wl, l]) => {
+        setWatched(w.data.slice(0, 6))
+        setWatchlist(wl.data.slice(0, 6))
+        setLists(l)
+      })
+      .catch((err) => {
+        if (err.name !== 'AbortError') setError(err.message)
+      })
+      .finally(() => {
+        if (!signal.aborted) setLoading(false)
+      })
+
+    return () => abortContr.abort()
+
+  }, [])
+
+  if (loading) return <p>Cargando...</p>
+  if (error) return <p role="alert">{error}</p>
 
   return (
     <>
       <h1>Hola, {user.name}</h1>
-      <p>ES PROVISIONAL :P</p>
+
+      <MovieRow title="Últimas vistas" movies={watched} moreTo="/library?state=watched" />
+      <MovieRow title="Pendientes" movies={watchlist} moreTo="/library?state=watchlisted" />
+
+      <section>
+        <h2>Tus listas</h2>
+        {lists.length === 0 ? (
+          <p>Aún no tienes listas. <Link to="/lists">Crea una</Link>.</p>
+        ) : (
+          <ul>
+            {lists.slice(0, 5).map((l) => (
+              <li key={l.id}>
+                <Link to={`/lists/${l.id}`}>{l.name}</Link>
+                <span> ({l.movies_count})</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <Link to="/lists">Ver todas</Link>
+      </section>
     </>
   )
 }
