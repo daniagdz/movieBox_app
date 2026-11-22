@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { getLibrary } from '../api/movies'
 import MovieCard from '../components/MovieCard'
+import styles from './Library.module.css'
 
 
 const TABS = [
@@ -55,7 +56,12 @@ export default function Library() {
 
             <nav>
                 {TABS.map((t) => (
-                    <button key={t.key} aria-pressed={t.key === myState} onClick={() => goTo(t.key)}>
+                    <button
+                        key={t.key}
+                        aria-pressed={t.key === myState}
+                        onClick={() => goTo(t.key)}
+                        className={styles.tabs}
+                    >
                         {t.label}
                     </button>
                 ))}
@@ -69,7 +75,7 @@ export default function Library() {
                 {items.map((m) => (
                     <MovieCard key={m.id} tmdbId={m.tmdb_id} title={m.title}
                         year={m.release_date?.slice(0, 4)} poster={m.poster_url}
-                        rating={m.state?.rating} liked={m.state?.liked} 
+                        rating={m.state?.rating} liked={m.state?.liked}
                     />
                 ))}
             </div>

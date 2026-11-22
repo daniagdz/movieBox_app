@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from 'react-router-dom'
 import { getLists, createList, deleteList } from '../api/lists'
+import Modal from '../components/Modal'
+import styles from './Lists.module.css'
 
 export default function Lists() {
     const [lists, setLists] = useState([])
@@ -10,6 +12,8 @@ export default function Lists() {
     const [description, setDescription] = useState('')
     const [formErrors, setFormErrors] = useState({})
     const [saving, setSaving] = useState(false)
+    const [showForm, setShowForm] = useState(false)
+    const [toDelete, setToDelete] = useState(null)
 
     useEffect(() => {
         const abortContr = new AbortController()
@@ -24,6 +28,13 @@ export default function Lists() {
         return () => abortContr.abort()
 
     }, [])
+
+    const closeForm = () => {
+        setShowForm(false)
+        setFormErrors({})
+        setName('')
+        setDescription('')
+    }
 
     const handleCreate = async (e) => {
         e.preventDefault()
@@ -47,10 +58,6 @@ export default function Lists() {
     }
 
     const handleDelete = async (list) => {
-        //MODIFICAR: generar un modal para esto
-        if (!window.confirm(`Borrar la lista "${list.name}"?`)) {
-            return
-        }
 
         try {
             await deleteList(list.id)
@@ -58,37 +65,91 @@ export default function Lists() {
 
         } catch (err) {
             setError(err.message)
+
+        } finally {
+            setToDelete(null)
         }
     }
 
     //MODIFICAR: el form que sea un modal u otra pag al que acceder con un boton o algo
     return (
         <>
-            <h1>Mis listas</h1>
-            <form onSubmit={handleCreate}>
-                <input value={name} onChange={(e) => setName(e.target.value)}
-                    placeholder="Nombre de la lista" maxLength={100} required />
-                {formErrors.name && <p role="alert">{formErrors.name[0]}</p>}
-                <input value={description} onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Descripción (opcional)" maxLength={1000} />
-                {formErrors.description && <p role="alert">{formErrors.description[0]}</p>}
-                {formErrors.general && <p role="alert">{formErrors.general[0]}</p>}
-                <button disabled={saving}>{saving ? 'Creando...' : 'Crear lista'}</button>
-            </form>
+            <div className={styles.head}>
+                <h1>Mis listas</h1>
+                <button className="btn--primary" onClick={() => setShowForm(true)}>
+                    + Nueva lista
+                </button>
+            </div>
 
-            {loading && <p>Cargando...</p>}
-            {error && <p role="alert">{error}</p>}
-            {!loading && lists.length === 0 && <p>Aún no tienes listas.</p>}
-
-            <ul>
+            <ul className={styles.list}>
                 {lists.map((l) => (
-                    <li key={l.id}>
-                        <Link to={`/lists/${l.id}`}>{l.name}</Link>
-                        <span> ({l.movies_count} {l.movies_count === 1 ? 'película' : 'películas'})</span>
-                        <button onClick={() => handleDelete(l)}>Borrar</button>
+                    <li key={l.id} className={styles.card}>
+                        <Link to={`/lists/${l.id}`} className={styles.link}>
+                            <span className={styles.icon}>{l.name.charAt(0).toUpperCase()}</span>
+
+                            <span>
+                                <strong>{l.name}</strong>
+                                {l.description && <span className={styles.desc}>{l.description}</span>}
+                            </span>
+
+                            <span> ({l.movies_count} {l.movies_count === 1 ? 'película' : 'películas'})</span>
+                        </Link>
+                        <button
+                            className={styles.delete}
+                            onClick={() => handleDelete(l)}
+                            aria-label={`Borrar ${l.name}`}
+                        >
+                            Borrar
+                        </button>
                     </li>
                 ))}
             </ul>
+
+
+            {showForm && (
+                <Modal title="Nueva lista" onClose={closeForm}>
+                    <form className={styles.form} onSubmit={handleCreate}>
+                        <input
+                            type="text"
+                            placeholder="Nombre de la lista" maxLength={100} required autofocus
+                            className={styles.field}
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                        />
+                        
+                        {formErrors.name && <p className={styles.error} role="alert">{formErrors.name[0]}</p>}
+
+                        <textarea
+                            className={styles.field}
+                            value={description}
+                            rows={3}
+                            onChange={(e) => setDescription(e.target.value)}
+                            placeholder="Descripción (opcional)" maxLength={1000}
+                        />
+
+                        {formErrors.description && <p className={styles.error} role="alert">{formErrors.description[0]}</p>}
+                        {formErrors.general && <p className={styles.error} role="alert">{formErrors.general[0]}</p>}
+
+
+                        <div className={styles.actions}>
+                            <button type="button" onClick={closeForm}>Cancelar</button>
+                            <button className="btn--primary" disabled={saving}>
+                                {saving ? 'Creando...' : 'Crear lista'}
+                            </button>
+                        </div>
+                    </form>
+                </Modal>
+            )}
+
+            {toDelete && (
+                <Modal title="Borrar lista" onClose={() => setToDelete(null)}>
+                    <p>¿Borrar «{toDelete.name}»? Las películas no se borran, solo la lista.</p>
+                    <div className={styles.actions}>
+                        <button onClick={() => setToDelete(null)}>Cancelar</button>
+                        <button className={styles.danger} onClick={confirmDelete}>Borrar</button>
+                    </div>
+                </Modal>
+            )}
         </>
     )
 }

@@ -1,0 +1,136 @@
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.empty {
+    color: var(--muted);
+}
+
+.list {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.card {
+    display: flex;
+    align-items: stretch;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.card:hover {
+    border-color: var(--accent);
+}
+
+.link {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    min-width: 0;
+}
+
+.link:hover {
+    color: inherit;
+}
+
+.icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1a1300;
+    background: var(--listIcon);
+    border-radius: var(--radius);
+}
+
+.text {
+    flex: 1;
+    display: grid;
+    min-width: 0;
+}
+
+.desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-left: 0.6rem;
+}
+
+.count {
+    color: var(--muted);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.delete {
+    border: 0;
+    border-left: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    padding: 0 1rem;
+}
+
+.delete:hover {
+    background: var(--surface-2);
+}
+
+.form {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.field {
+    width: 100%;
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.55rem 0.8rem;
+    resize: vertical;
+}
+
+.field:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.error {
+    margin: 0;
+    color: var(--danger);
+    font-size: 0.9rem;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+.danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #1a0000;
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .count {
+        display: none;
+    }
+}

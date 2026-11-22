@@ -1,0 +1,12 @@
+.mgIcon,
+.bookMarkedIcon,
+.watchedIcon{
+    padding-left: 0.8rem;
+}
+
+.mgIconLiked,
+.bookMarked,
+.watchedIconW
+ {
+    color: #ffb020;
+}

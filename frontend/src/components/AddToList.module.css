@@ -1,0 +1,29 @@
+.addList {
+    align-self: flex-end;
+    width: fit-content;
+}
+
+.list {
+    display: grid;
+    gap: 0.5rem;
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
+.item {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    padding: 0.7rem 0.9rem;
+}
+
+.meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.error {
+    color: var(--danger);
+}
