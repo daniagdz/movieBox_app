@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getList, updateList, deleteList, removeMovieFromList } from '../api/lists'
+import MovieCard from '../components/MovieCard'
+import { posterUrl } from '../utils/image'
 
 const POSTER = 'https://image.tmdb.org/t/p/w342'
 
@@ -31,7 +33,7 @@ export default function ListDetail() {
                 if (err.status === 403) {
                     setError('No tiene acceso a esta lista')
 
-                } else if (err.stattus === 404) {
+                } else if (err.status === 404) {
                     setError('Lista no encontrada')
                 } else {
                     setError(err.message)
@@ -79,7 +81,7 @@ export default function ListDetail() {
             await removeMovieFromList(id, movie.tmdb_id)
             setList({
                 ...list,
-                movie: list.movie.filter((m) => m.id !== movie.id)
+                movie: list.movies.filter((m) => m.id !== movie.id)
             })
 
         } catch (err) {
@@ -111,17 +113,14 @@ export default function ListDetail() {
             {error && <p role="alert">{error}</p>}
             {list.movies.length === 0 && <p>Esta lista está vacía. Añade películas desde su ficha.</p>}
 
-            <ul>
+            <div className="gridList">
                 {list.movies.map((m) => (
-                    <li key={m.id}>
-                        <Link to={`/movie/${m.tmdb_id}`}>
-                            {m.poster_path && <img src={POSTER + m.poster_path} alt={m.title} />}
-                            <span>{m.title} ({m.release_date?.slice(0, 4) ?? 's. f.'})</span>
-                        </Link>
-                        <button onClick={() => handleRemoveMovie(m)}>Quitar</button>
-                    </li>
+                    <MovieCard key={m.id} tmdbId={m.tmdb_id} title={m.title}
+                        year={m.release_date?.slice(0, 4)} poster={ m.posterUrl ?? posterUrl(m.poster_path)}>
+                        <button className="card__action" onClick={() => handleRemoveMovie(m)}>Quitar</button>
+                    </MovieCard>
                 ))}
-            </ul>
+            </div>
         </>
     )
 }

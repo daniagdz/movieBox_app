@@ -1,0 +1,95 @@
+/* ===== Ficha de película ===== */
+.detail {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.detail__poster {
+    aspect-ratio: 2 / 3;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.detail__poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail__info h1 {
+    margin: 0 0 0.25rem;
+}
+
+.detail__year {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.detail__tagline {
+    margin: 0 0 0.5rem;
+    color: var(--muted);
+    font-style: italic;
+}
+
+.detail__meta {
+    margin: 0 0 1rem;
+    color: var(--muted);
+}
+
+.detail__overview {
+    max-width: 70ch;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.chip {
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.chip strong {
+    color: var(--accent);
+}
+
+.detail__actions {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.detail__actions h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.05rem;
+}
+
+.detail__actions button {
+    margin: 0 0.4rem 0.4rem 0;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tags li {
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    font-size: 0.9rem;
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import { getLibrary } from '../api/movies'
+import MovieCard from '../components/MovieCard'
 
 
 const TABS = [
@@ -45,7 +46,7 @@ export default function Library() {
 
     }, [myState, page])
 
-    
+
     const goTo = (newState, newPage = 1) => setParams({ state: newState, page: newPage })
 
     return (
@@ -64,18 +65,14 @@ export default function Library() {
             {error && <p role="alert">{error}</p>}
             {!loading && !error && items.length === 0 && <p>Aún no tienes películas aquí.</p>}
 
-            <ul>
+            <div className="gridList">
                 {items.map((m) => (
-                    <li key={m.id}>
-                        <Link to={`/movie/${m.tmdb_id}`}>
-                            {m.poster_url && <img src={m.poster_url} alt={m.title} />}
-                            <span>{m.title} ({m.release_date?.slice(0, 4) ?? 's. f.'})</span>
-                        </Link>
-                        {m.state?.rating && <span> ★ {m.state.rating}/10</span>}
-                        {m.state?.liked && <span> ♥</span>}
-                    </li>
+                    <MovieCard key={m.id} tmdbId={m.tmdb_id} title={m.title}
+                        year={m.release_date?.slice(0, 4)} poster={m.poster_url}
+                        rating={m.state?.rating} liked={m.state?.liked} 
+                    />
                 ))}
-            </ul>
+            </div>
 
             {lastPage > 1 && (
                 <div>
