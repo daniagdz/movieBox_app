@@ -25,6 +25,7 @@ export default function MovieActions({ tmdbId, onStateChange }) {
     }, [tmdbId])
 
 
+    //Actualizacion optimista: se cambia la UI cuando se pulsa sin esperar respuesta del back
     const isSaving = useRef(false)
     const change = async (changes) => {
 

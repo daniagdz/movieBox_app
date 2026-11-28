@@ -30,6 +30,9 @@ export function AuthProvider({children}){
         setUser(null)
     }
 
+    /*
+    Permite pasar los elementos hijos las propiedades de 'value'
+    */
     return(
         <AuthContext.Provider value={{ user, loading, register, login, logout }}>
             {children}

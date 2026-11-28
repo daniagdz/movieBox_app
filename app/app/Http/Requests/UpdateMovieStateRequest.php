@@ -25,7 +25,7 @@ class UpdateMovieStateRequest extends FormRequest
 
     /*
         'sometimes' -> indicamos que ese valor del array de datos sea ignorado / no validado 
-                        si no se modifica y evitar errores al no pone un valor
+                        si no se modifica y asi evitar errores al no pone un valor
                         Luego el 'syncWithoutDetaching' sincroniza las modificaciones para el 'id' dado, 
                         pero manteniendo los datos no modificados
         */

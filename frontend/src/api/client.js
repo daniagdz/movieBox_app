@@ -11,9 +11,7 @@ function getCookie(name) {
 }
 
 /*
-adaptas esa función request para que devuelva los errores estructurados 
-(como hacías en Next.js con el 400 de validación), te puedes ahorrar 
-el 80% del código de tus archivos de servicios
+centralizacion de errores
 */
 export async function request(path, { method = 'GET', body, signal } = {}) {
     const response = await fetch(path, {
