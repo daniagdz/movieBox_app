@@ -4,6 +4,8 @@ import { useAuth } from '../context/AuthContext'
 import { getLibrary } from '../api/movies'
 import { getLists } from '../api/lists'
 import MovieRow from '../components/MovieRow'
+import LoadingSpinner from '../components/LoadingSpinner'
+import styles from './Home.module.css'
 
 export default function Home() {
   const { user } = useAuth()
@@ -40,7 +42,7 @@ export default function Home() {
 
   }, [])
 
-  if (loading) return <p>Cargando...</p>
+  if (loading) return <LoadingSpinner />
   if (error) return <p role="alert">{error}</p>
 
   return (
@@ -50,21 +52,31 @@ export default function Home() {
       <MovieRow title="Últimas vistas" movies={watched} moreTo="/library?state=watched" />
       <MovieRow title="Pendientes" movies={watchlist} moreTo="/library?state=watchlisted" />
 
-      <section>
-        <h2>Tus listas</h2>
+      <section className={styles.lists}>
+        <h2 className={styles.lists__title}>Tus listas</h2>
+
         {lists.length === 0 ? (
-          <p>Aún no tienes listas. <Link to="/lists">Crea una</Link>.</p>
+          <p className={styles.lists__empty}>
+            Aún no tienes listas. <Link to="/lists">Crea una</Link>.
+          </p>
         ) : (
-          <ul>
+          <ul className={styles.lists__grid}>
             {lists.slice(0, 5).map((l) => (
-              <li key={l.id}>
-                <Link to={`/lists/${l.id}`}>{l.name}</Link>
-                <span> ({l.movies_count})</span>
+              <li key={l.id} className={styles.lists__item}>
+                <Link to={`/lists/${l.id}`}>
+                  <span className={styles.lists__name}>{l.name}</span>
+                  <span className={styles.lists__count}>
+                    {l.movies_count} películas
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
         )}
-        <Link to="/lists">Ver todas</Link>
+
+        <Link to="/lists" className={styles.lists__more}>
+          Ver todas las listas →
+        </Link>
       </section>
     </>
   )

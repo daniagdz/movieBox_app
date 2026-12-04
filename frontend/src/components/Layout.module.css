@@ -5,7 +5,6 @@
     z-index: 10;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
-
 }
 
 .topbar__container {
@@ -14,10 +13,11 @@
     padding: 0.7rem 1rem;
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1rem;
 }
 
-.brand {
+.appName {
+    flex-shrink: 0;
     font-weight: 800;
     font-size: 1.25rem;
     color: var(--accent);
@@ -26,21 +26,94 @@
 .topbar__nav {
     display: flex;
     gap: 1rem;
+    flex-shrink: 0;
 }
 
 .topbar__nav a {
     color: var(--muted);
+    white-space: nowrap;
 }
 
 .topbar__nav a:hover,
-.topbar__nav :global(a.active){
+.topbar__nav :global(a.active) {
     color: var(--text);
 }
 
+/* ===== Buscador ===== */
+.search {
+    flex: 1;
+    min-width: 0;
+    max-width: 420px;
+}
+
+.search>* {
+    width: 100%;
+}
+
+/* ===== Usuario ===== */
 .topbar__user {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     margin-left: auto;
     color: var(--muted);
+    flex-shrink: 0;
+}
+
+.topbar__user span {
+    white-space: nowrap;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+    .topbar__container {
+        flex-wrap: wrap;
+        gap: 0.7rem 1rem;
+    }
+
+    .search {
+        flex-basis: 100%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar__container {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "appName user"
+            "nav nav"
+            "search search";
+        gap: 0.7rem;
+        padding: 0.7rem;
+    }
+
+    .topbar__container> :nth-child(3) {
+        grid-area: search;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .appName {
+        grid-area: appName;
+    }
+
+    .topbar__user {
+        grid-area: user;
+        margin-left: 0;
+    }
+
+    .topbar__nav {
+        grid-area: nav;
+        gap: 1.5rem;
+    }
+
+    .search {
+        grid-area: search;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
 }

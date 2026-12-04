@@ -1,4 +1,5 @@
 import MovieCard from "./MovieCard"
+import { Link } from "react-router-dom"
 
 export default function MovieRow({ title, movies, moreTo }) {
 
@@ -8,6 +9,7 @@ export default function MovieRow({ title, movies, moreTo }) {
                 <h2>
                     {title}
                 </h2>
+                <Link to={moreTo}>Ver todas</Link>
 
                 {movies.length === 0 ? (
                     <p>No hay información en el menú</p>
@@ -21,6 +23,8 @@ export default function MovieRow({ title, movies, moreTo }) {
                         ))}
                     </div>
                 )}
+
+                
             </section>
         </>
     )

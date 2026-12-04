@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { getLists, createList, deleteList } from '../api/lists'
 import Modal from '../components/Modal'
 import styles from './Lists.module.css'
+import LoadingSpinner from "../components/LoadingSpinner";
 
 export default function Lists() {
     const [lists, setLists] = useState([])
@@ -14,6 +15,7 @@ export default function Lists() {
     const [saving, setSaving] = useState(false)
     const [showForm, setShowForm] = useState(false)
     const [toDelete, setToDelete] = useState(null)
+    const [deleting, setDeleting] = useState(false)
 
     useEffect(() => {
         const abortContr = new AbortController()
@@ -58,6 +60,7 @@ export default function Lists() {
     }
 
     const handleDelete = async (list) => {
+        setDeleting(true)
 
         try {
             await deleteList(list.id)
@@ -67,6 +70,7 @@ export default function Lists() {
             setError(err.message)
 
         } finally {
+            setDeleting(false)
             setToDelete(null)
         }
     }
@@ -81,22 +85,35 @@ export default function Lists() {
                 </button>
             </div>
 
+            {loading && <LoadingSpinner />}
+            {error && <p role="alert">{error}</p>}
+
             <ul className={styles.list}>
                 {lists.map((l) => (
                     <li key={l.id} className={styles.card}>
                         <Link to={`/lists/${l.id}`} className={styles.link}>
-                            <span className={styles.icon}>{l.name.charAt(0).toUpperCase()}</span>
-
-                            <span>
-                                <strong>{l.name}</strong>
-                                {l.description && <span className={styles.desc}>{l.description}</span>}
+                            <span className={styles.icon}>
+                                {l.name.charAt(0).toUpperCase()}
                             </span>
 
-                            <span> ({l.movies_count} {l.movies_count === 1 ? 'película' : 'películas'})</span>
+                            <div className={styles.text}>
+                                <strong className={styles.name}>{l.name}</strong>
+
+                                {l.description && (
+                                    <span className={styles.desc}>
+                                        {l.description}
+                                    </span>
+                                )}
+
+                                <span className={styles.count}>
+                                    {l.movies_count} {l.movies_count === 1 ? 'película' : 'películas'}
+                                </span>
+                            </div>
                         </Link>
+
                         <button
                             className={styles.delete}
-                            onClick={() => handleDelete(l)}
+                            onClick={() => setToDelete(l)}
                             aria-label={`Borrar ${l.name}`}
                         >
                             Borrar
@@ -111,12 +128,12 @@ export default function Lists() {
                     <form className={styles.form} onSubmit={handleCreate}>
                         <input
                             type="text"
-                            placeholder="Nombre de la lista" maxLength={100} required autofocus
+                            placeholder="Nombre de la lista" maxLength={100} required autoFocus
                             className={styles.field}
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                         />
-                        
+
                         {formErrors.name && <p className={styles.error} role="alert">{formErrors.name[0]}</p>}
 
                         <textarea
@@ -145,8 +162,22 @@ export default function Lists() {
                 <Modal title="Borrar lista" onClose={() => setToDelete(null)}>
                     <p>¿Borrar «{toDelete.name}»? Las películas no se borran, solo la lista.</p>
                     <div className={styles.actions}>
-                        <button onClick={() => setToDelete(null)}>Cancelar</button>
-                        <button className={styles.danger} onClick={confirmDelete}>Borrar</button>
+                        <button
+                            type="button"
+                            onClick={() => setToDelete(null)}
+                            disabled={deleting}
+                        >
+                            Cancelar
+                        </button>
+
+                        <button
+                            type="button"
+                            className={styles.danger}
+                            onClick={() => handleDelete(toDelete)}
+                            disabled={deleting}
+                        >
+                            {deleting ? 'Borrando...' : 'Borrar'}
+                        </button>
                     </div>
                 </Modal>
             )}

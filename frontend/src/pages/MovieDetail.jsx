@@ -5,6 +5,7 @@ import MovieActions from '../components/MovieActions'
 import AddToList from '../components/AddToList'
 import { posterUrl } from '../utils/image'
 import styles from './MovieDetail.module.css'
+import LoadingSpinner from '../components/LoadingSpinner'
 
 export default function MovieDetail() {
     const { tmdbId } = useParams()
@@ -37,7 +38,7 @@ export default function MovieDetail() {
     }, [tmdbId])
 
     if (loading) {
-        return <p>Cargando ...</p>
+        return <LoadingSpinner />
     }
     if (error) {
         return <p role="alert">{error}</p>

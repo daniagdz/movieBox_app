@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom'
 import { getLists, addMovieToList } from '../api/lists'
 import Modal from './Modal'
 import styles from './AddToList.module.css'
+import LoadingSpinner from './LoadingSpinner'
 
 export default function AddToList({ tmdbId }) {
-     const [open, setOpen] = useState(false)
+    const [open, setOpen] = useState(false)
     const [lists, setLists] = useState(null)
-    const [status, setStatus] = useState({}) 
+    const [status, setStatus] = useState({})
     const [busyId, setBusyId] = useState(null)
     const [error, setError] = useState(null)
 
@@ -61,7 +62,7 @@ export default function AddToList({ tmdbId }) {
                     onClose={() => setOpen(false)}
                 >
                     {error && <p role="alert" className={styles.error}>{error}</p>}
-                    {!lists && !error && <p>Cargando listas...</p>}
+                    {!lists && !error && <LoadingSpinner />}
 
                     {lists && lists.length === 0 && (
                         <p>Aún no tienes listas. <Link to="/lists">Crea una</Link>.</p>
@@ -76,7 +77,7 @@ export default function AddToList({ tmdbId }) {
                                     <span className={styles.meta}>
                                         {status[l.id] === 'added' && '✓ Añadida'}
                                         {status[l.id] === 'already' && 'Ya estaba'}
-                                        {!status[l.id] && `${l.movies_count} pelis`}
+                                        {!status[l.id] && `${l.movies_count} películas`}
                                     </span>
                                 </button>
                             </li>

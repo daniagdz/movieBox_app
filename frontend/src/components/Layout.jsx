@@ -10,7 +10,7 @@ export default function Layout() {
         <>
             <header className={styles.topbar}>
                 <div className={styles.topbar__container}>
-                    <Link to="/" className={styles.brand}>MovieBoxApp</Link>
+                    <Link to="/" className={styles.appName}>MovieBoxApp</Link>
 
                     <nav className={styles.topbar__nav}>
                         <NavLink to="/library">Mi biblioteca</NavLink>

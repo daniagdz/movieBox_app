@@ -17,7 +17,7 @@
 
 .card {
     display: flex;
-    align-items: stretch;
+    align-items: center;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -26,7 +26,7 @@
 }
 
 .card:hover {
-    border-color: var(--accent);
+    box-shadow: 0 0 4px 1px rgb(247, 196, 145);
 }
 
 .link {
@@ -34,7 +34,7 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 0.9rem 1rem;
+    padding: 1rem;
     min-width: 0;
 }
 
@@ -57,35 +57,40 @@
 
 .text {
     flex: 1;
-    display: grid;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
     min-width: 0;
+}
+
+.name {
+    font-size: 1rem;
 }
 
 .desc {
     color: var(--muted);
     font-size: 0.9rem;
-    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin-left: 0.6rem;
+    white-space: nowrap;
 }
 
 .count {
     color: var(--muted);
-    font-size: 0.9rem;
-    white-space: nowrap;
+    font-size: 0.85rem;
 }
 
 .delete {
+    align-self: stretch;
     border: 0;
-    border-left: 1px solid var(--border);
     border-radius: 0;
-    background: transparent;
-    padding: 0 1rem;
+    padding: 0 1.2rem;
+    flex-shrink: 0;
 }
 
 .delete:hover {
-    background: var(--surface-2);
+    background: var(--surface-3);
+    color: var(--danger);
 }
 
 .form {
@@ -130,7 +135,13 @@
 }
 
 @media (max-width: 760px) {
-    .count {
-        display: none;
+    .link {
+        gap: 0.7rem;
+        padding: 0.8rem;
+    }
+
+    .icon {
+        width: 44px;
+        height: 44px;
     }
 }

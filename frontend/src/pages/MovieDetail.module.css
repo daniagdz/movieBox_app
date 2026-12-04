@@ -1,9 +1,10 @@
 /* ===== Ficha de película ===== */
 .detail {
     display: grid;
-    grid-template-columns: 300px 1fr;
+    grid-template-columns: 300px minmax(0, 1fr);
     gap: 2rem;
     align-items: start;
+    min-width: 0;
 }
 
 .detail__poster {
@@ -20,6 +21,10 @@
     object-fit: cover;
 }
 
+.detail__info {
+    min-width: 0;
+}
+
 .detail__info h1 {
     margin: 0 0 0.25rem;
 }
@@ -27,6 +32,12 @@
 .detail__year {
     color: var(--muted);
     font-weight: 400;
+}
+
+.detail__overview,
+.detail__meta,
+.detail__tagline {
+    overflow-wrap: anywhere;
 }
 
 .detail__tagline {
@@ -70,6 +81,8 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+
+    min-width: 0;
 }
 
 .detail__actions h2 {
@@ -92,4 +105,24 @@
     border-radius: 999px;
     background: var(--surface-2);
     font-size: 0.9rem;
+}
+
+
+@media (max-width: 760px) {
+    .detail {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .detail__poster {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 400px) {
+    .detail__poster {
+        max-width: 240px;
+    }
 }

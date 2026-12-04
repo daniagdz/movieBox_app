@@ -1,13 +1,16 @@
-/* ===== Buscador ===== */
 .search {
     position: relative;
-    flex: 1;
-    max-width: 460px;
+    width: 480px;
+    max-width: 100%;
+    min-width: 0;
+    flex-shrink: 1;
 }
+
 .search__form {
     position: relative;
     display: flex;
     align-items: center;
+    width: 100%;
 }
 
 .search__icon {

@@ -1,0 +1,75 @@
+/* ===== Acciones de la lista ===== */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1rem 0;
+}
+
+/* ===== Formulario de edición y eliminar lista ===== */
+
+.editForm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1rem 0;
+}
+
+.inputName,
+.inputDescription {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    margin: 0.4rem 0 1rem;
+
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.inputDescription {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.inputName:focus,
+.inputDescription:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+}
+
+.deleteButton {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+}
+
+.deleteButton:hover:not(:disabled) {
+    background: #e04444;
+}
+
+.descriptionContainer {
+    border-left: 4px solid rgb(3, 255, 3);
+    padding: 0.3rem 0.8rem;
+    margin: 1rem 0;
+}
+
+.descriptionContainer p {
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.5;
+}

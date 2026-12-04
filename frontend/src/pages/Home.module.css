@@ -1,0 +1,59 @@
+/* ===== Listas ===== */
+
+.lists {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.lists__title {
+    margin: 0 0 1rem;
+}
+
+.lists__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0 0 1rem;
+    list-style: none;
+}
+
+.lists__item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.lists__item a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem;
+}
+
+.lists__item a:hover .lists__name {
+    color: var(--accent);
+}
+
+.lists__name {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.lists__count {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.lists__empty {
+    color: var(--muted);
+}
+
+.lists__more {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 600;
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { getMovieState, updateMovieState } from '../api/movies'
 import styles from './MovieActions.module.css'
+import LoadingSpinner from './LoadingSpinner'
 
 export default function MovieActions({ tmdbId, onStateChange }) {
     const [state, setState] = useState(null)
@@ -63,7 +64,7 @@ export default function MovieActions({ tmdbId, onStateChange }) {
 
     if (!state) {
         return (
-            error ? <p role="alert">{error}</p> : <p>Cargando...</p>
+            error ? <p role="alert">{error}</p> : <LoadingSpinner />
         )
     }
 

@@ -3,12 +3,13 @@
     --bg: #0f1115;
     --surface: #181b22;
     --surface-2: #232733;
+    --surface-3: #373d50;
     --border: #2d3240;
     --text: #e8eaf0;
     --muted: #9aa1b2;
     --accent: #ffb020;
     --danger: #ff5c5c;
-    --listIcon: rgb(241, 219, 171);
+    --listIcon: rgb(241, 222, 171);
     --radius: 10px;
     --maxw: 1200px;
     color-scheme: dark;
@@ -182,40 +183,11 @@ button[aria-pressed='true'] {
     font-size: 0.85rem;
 }
 
-
-
-
-/* ===== Responsive ===== */
-@media (max-width: 760px) {
-    .topbar__container {
-        flex-wrap: wrap;
-        gap: 0.6rem 1rem;
-    }
-
-    .topbar__user {
-        order: 2;
-    }
-
-    .topbar__nav {
-        order: 3;
-        width: 100%;
-    }
-
-    .search {
-        order: 4;
-        flex-basis: 100%;
-        max-width: none;
-    }
-
-    .topbar__user span {
-        display: none;
-    }
-
-    .detail {
-        grid-template-columns: 1fr;
-    }
-
-    .detail__poster {
-        max-width: 260px;
-    }
+/* ===== SVG de carga ===== */
+.loading {
+    min-height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
+

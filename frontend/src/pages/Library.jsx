@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { getLibrary } from '../api/movies'
 import MovieCard from '../components/MovieCard'
 import styles from './Library.module.css'
+import LoadingSpinner from '../components/LoadingSpinner'
 
 
 const TABS = [
@@ -67,24 +68,49 @@ export default function Library() {
                 ))}
             </nav>
 
-            {loading && <p>Cargando...</p>}
-            {error && <p role="alert">{error}</p>}
-            {!loading && !error && items.length === 0 && <p>Aún no tienes películas aquí.</p>}
+            {loading ? (
+                <LoadingSpinner />
+            ) : error ? (
+                <p role="alert">{error}</p>
+            ) : items.length === 0 ? (
+                <p>Aún no tienes películas aquí.</p>
+            ) : (
+                <div className="gridList">
+                    {items.map((m) => (
+                        <MovieCard
+                            key={m.id}
+                            tmdbId={m.tmdb_id}
+                            title={m.title}
+                            year={m.release_date?.slice(0, 4)}
+                            poster={m.poster_url}
+                            rating={m.state?.rating}
+                            liked={m.state?.liked}
+                        />
+                    ))}
+                </div>
+            )}
 
-            <div className="gridList">
-                {items.map((m) => (
-                    <MovieCard key={m.id} tmdbId={m.tmdb_id} title={m.title}
-                        year={m.release_date?.slice(0, 4)} poster={m.poster_url}
-                        rating={m.state?.rating} liked={m.state?.liked}
-                    />
-                ))}
-            </div>
+            {lastPage > 1 && !loading && (
+                <div className={styles.pagination}>
+                    <button
+                        className={styles.pageButton}
+                        disabled={page <= 1}
+                        onClick={() => goTo(myState, page - 1)}
+                    >
+                        ← Anterior
+                    </button>
 
-            {lastPage > 1 && (
-                <div>
-                    <button disabled={page <= 1} onClick={() => goTo(myState, page - 1)}>Anterior</button>
-                    <span> Página {page} de {lastPage} </span>0
-                    <button disabled={page >= lastPage} onClick={() => goTo(myState, page + 1)}>Siguiente</button>
+                    <span className={styles.pageInfo}>
+                        Página <strong>{page}</strong> de {lastPage}
+                    </span>
+
+                    <button
+                        className={styles.pageButton}
+                        disabled={page >= lastPage}
+                        onClick={() => goTo(myState, page + 1)}
+                    >
+                        Siguiente →
+                    </button>
                 </div>
             )}
         </>

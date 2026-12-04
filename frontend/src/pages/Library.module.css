@@ -2,3 +2,43 @@
     margin-left: 0.6rem;
     margin-right: 0.6rem;
 }
+
+
+/* ===== Paginación ===== */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.pageButton {
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.pageButton:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: var(--accent);
+}
+
+.pageButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pageInfo {
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.pageInfo strong {
+    color: var(--accent);
+}
