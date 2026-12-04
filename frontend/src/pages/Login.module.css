@@ -1,0 +1,92 @@
+.auth {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+}
+
+.form {
+    width: 100%;
+    max-width: 380px;
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.appName {
+    margin: 0;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+}
+
+.title {
+    margin: 0 0 0.4rem;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.input {
+    width: 100%;
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.65rem 0.85rem;
+}
+
+.input::placeholder {
+    color: var(--muted);
+}
+
+.input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.error {
+    margin: 0;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.9rem;
+    color: var(--danger);
+    background: rgba(255, 92, 92, 0.1);
+    border: 1px solid var(--danger);
+    border-radius: var(--radius);
+}
+
+.submit {
+    margin-top: 0.3rem;
+    padding: 0.65rem 1rem;
+    font-weight: 700;
+    color: #1a1300;
+    background: var(--accent);
+    border-color: var(--accent);
+
+    transition: background-color 0.2s;
+}
+
+.submit:hover {
+    background-color: #dd9309;
+}
+
+.alt {
+    margin: 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.alt a {
+    color: var(--accent);
+}
+
+.alt a:hover {
+    text-decoration: underline;
+}

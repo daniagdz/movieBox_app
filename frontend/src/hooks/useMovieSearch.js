@@ -46,8 +46,8 @@ export default function useMovieSearch(query) {
 
         return (
             () => {
-                clearTimeout(timer)
-                abortContr.abort()
+                clearTimeout(timer) //cancelar temporizador si no pasan 300ms -> evita una segunda busqueda que no corresponda con el texto
+                abortContr.abort() //cancela fetch si ya se habia iniciado -> gracias a pasar 'abortcontr.signal' a searchMovies
             }
         )
 

@@ -67,7 +67,7 @@ class MovieService{
             ->first();
 
         return [
-            'average' => $stats->count>0? round((float) $stats->average, 2) : null,
+            'average' => $stats->count > 0? round((float) $stats->average, 2) : null,
             'count' => (int) $stats->count,
         ];
     }

@@ -38,10 +38,10 @@ export default function MovieActions({ tmdbId, onStateChange }) {
         const prevState = { ...state }
 
         setState((prev) => ({
-            ...prev,
+            ...prev, //valores previos de los estados
             ...changes
         }))
-        //setSaving(true) -> esta linea relantiza el cambio visual de los estados
+        //setSaving(true) -> esta linea relantizaba el cambio visual de los estados
         setError(null)
 
         try {

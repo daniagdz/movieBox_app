@@ -6,7 +6,7 @@ function getCookie(name) {
         return null
     }
 
-    const value = found.slice('=')[1]
+    const value = found.trim().slice(name.length + 1)
     return decodeURIComponent(value)
 }
 

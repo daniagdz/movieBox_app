@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom"
 import { useAuth } from "../context/AuthContext";
+import styles from "./Login.module.css";
 
 export default function Login() {
     const { login } = useAuth()
@@ -33,21 +34,46 @@ export default function Login() {
         }
     }
 
-    return (
-        <form onSubmit={handleSubmit}>
-            <h1>Iniciar sesión</h1>
+     return (
+        <main className={styles.auth}>
+            <form className={styles.form} onSubmit={handleSubmit}>
+                <p className={styles.appName}>MovieBoxApp</p>
+                <h1 className={styles.title}>Iniciar sesión</h1>
 
-            <input name="email" type="email" placeholder="Email"
-                value={form.email} onChange={handleChange} required />
+                <input
+                    className={styles.input}
+                    name="email"
+                    type="email"
+                    placeholder="Email"
+                    aria-label="Email"
+                    autoComplete="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    required
+                />
 
-            <input name="password" type="password" placeholder="Contraseña"
-                value={form.password} onChange={handleChange} required />
+                <input
+                    className={styles.input}
+                    name="password"
+                    type="password"
+                    placeholder="Contraseña"
+                    aria-label="Contraseña"
+                    autoComplete="current-password"
+                    value={form.password}
+                    onChange={handleChange}
+                    required
+                />
 
-            {error && <p role="alert">{error}</p>}
+                {error && <p className={styles.error} role="alert">{error}</p>}
 
-            <button disabled={submitting}>{submitting ? "Entrando..." : "Entrar"}</button>
+                <button className={styles.submit} disabled={submitting}>
+                    {submitting ? "Entrando..." : "Entrar"}
+                </button>
 
-            <p>¿No tienes cuenta? <Link to="/register">Regístrate</Link></p>
-        </form>
+                <p className={styles.alt}>
+                    ¿No tienes cuenta? <Link to="/register">Regístrate</Link>
+                </p>
+            </form>
+        </main>
     )
 }

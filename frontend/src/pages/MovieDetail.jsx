@@ -88,12 +88,12 @@ export default function MovieDetail() {
                     {director ? ` · Dirigida por ${director.name}` : ''}
                 </p>
 
-                <div className={styles.chips}>
-                    <span className={styles.chip}>
+                <div className={styles.votes}>
+                    <span className={styles.rating}>
                         Usuarios: <strong>{rating.count > 0 ? `${rating.average} / 10` : '—'}</strong>
                         {rating.count > 0 && ` (${rating.count})`}
                     </span>
-                    <span className={styles.chip}>
+                    <span className={styles.rating}>
                         TMDB: <strong>{movie.vote_average ? movie.vote_average.toFixed(1) : '—'} / 10</strong>
                     </span>
                 </div>

@@ -44,21 +44,21 @@
     max-width: 70ch;
 }
 
-.chips {
+.votes {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
     margin-bottom: 1rem;
 }
 
-.chip {
+.rating {
     padding: 0.35rem 0.8rem;
     border-radius: 999px;
     background: var(--surface-2);
     border: 1px solid var(--border);
 }
 
-.chip strong {
+.rating strong {
     color: var(--accent);
 }
 
