@@ -40,7 +40,7 @@ class TmdbTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->getJson('/api/tmdb/search')
             ->assertStatus(422)
-            ->assertJsonValidationErrors('query');
+            ->assertJsonValidationErrors('query'); //comprueba que no hay query´´
     }
 
 
@@ -129,7 +129,7 @@ class TmdbTest extends TestCase
             ->assertJsonPath('users_rating.count', 2);
     }
 
-    public function test_show_users_rating_is_empty_without_votes(): void
+    public function test_show_users_rating_is_empty_with_no_votes(): void
     {
         Http::fake([
             'api.themoviedb.org/3/movie/603*' => Http::response(['id' => 603, 'title' => 'Matrix']),

@@ -97,8 +97,8 @@ export default function ListDetail() {
         try {
             await removeMovieFromList(id, movie.tmdb_id)
             setList({
-                ...list,
-                movie: list.movies.filter((m) => m.id !== movie.id)
+                ...list, //guarda objeto list
+                movies: list.movies.filter((m) => m.id !== movie.id) //se modifica su propiedad movies
             })
 
         } catch (err) {

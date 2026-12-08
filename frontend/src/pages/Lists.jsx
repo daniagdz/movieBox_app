@@ -176,7 +176,7 @@ export default function Lists() {
                             onClick={() => handleDelete(toDelete)}
                             disabled={deleting}
                         >
-                            {deleting ? 'Borrando...' : 'Borrar'}
+                            {deleting ? 'Eliminando...' : 'Eliminar'}
                         </button>
                     </div>
                 </Modal>
