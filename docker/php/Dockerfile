@@ -9,7 +9,8 @@ RUN apk add --no-cache \
     && docker-php-ext-install \
         intl \
         pdo_mysql \
-        zip
+        zip \
+        bcmath
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
