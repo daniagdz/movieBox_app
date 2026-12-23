@@ -1,4 +1,4 @@
-import { Link, Outlet, NavLink} from 'react-router-dom'
+import { Link, Outlet, NavLink } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import SearchBar from './SearchBar'
 import styles from './Layout.module.css'
@@ -20,7 +20,9 @@ export default function Layout() {
                     <SearchBar />
 
                     <div className={styles.topbar__user}>
-                        <span>{user.name}</span>
+                        <NavLink to="/profile">
+                            <span>{user.name}</span>
+                        </NavLink>
                         <button onClick={logout}>Cerrar sesión</button>
                     </div>
                 </div>

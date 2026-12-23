@@ -29,6 +29,10 @@ export async function request(path, { method = 'GET', body, signal } = {}) {
     const data = response.status === 204 ? null : await response.json().catch(() => null)
 
     if (!response.ok) {
+        if (response.status === 401 || response.status === 419) {
+            window.dispatchEvent(new Event('session-expired'))
+        }
+        
         const error = new Error(data?.message || 'Ocurrió un error inesperado')
         error.status = response.status
         error.errors = data?.errors || {} // <- errores de validación, campo por campo (422)

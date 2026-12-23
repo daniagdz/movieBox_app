@@ -64,6 +64,16 @@
     white-space: nowrap;
 }
 
+.topbar__user a {
+    color: var(--muted);
+}
+
+.topbar__user a:hover,
+.topbar__user :global(a.active) {
+    color: var(--text);
+}
+
+
 /* ===== Responsive ===== */
 @media (max-width: 900px) {
     .topbar__container {

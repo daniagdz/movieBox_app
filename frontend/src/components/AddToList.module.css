@@ -27,3 +27,14 @@
 .error {
     color: var(--danger);
 }
+
+.createLink {
+    color: var(--accent);
+    font-weight: 600;
+    text-underline-offset: 3px;
+
+}
+
+.createLink:hover {
+    color: var(--accent-hover);
+}

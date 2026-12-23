@@ -14,6 +14,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', fn(Request $request) => $request->user());
 
+    
+
     Route::get('/tmdb/search', [TmdbController::class, 'search']);
     Route::get('/tmdb/movies/{tmdbId}', [TmdbController::class, 'show'])->whereNumber('tmdbId');
 

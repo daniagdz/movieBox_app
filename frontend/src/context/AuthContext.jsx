@@ -3,11 +3,11 @@ import * as authApi from '../api/auth'
 
 const AuthContext = createContext(null)
 
-export function AuthProvider({children}){
+export function AuthProvider({ children }) {
     const [user, setUser] = useState(null)
     const [loading, setLoading] = useState(true)
 
-    useEffect(() =>{
+    useEffect(() => {
         authApi
             .fetchUser()
             .then(setUser)
@@ -15,17 +15,23 @@ export function AuthProvider({children}){
             .finally(() => setLoading(false))
     }, [])
 
-    const register = async(data) =>{
+    useEffect(() => {
+        const onExpired = () => setUser(null)
+        window.addEventListener('session-expired', onExpired)
+        return () => window.removeEventListener('session-expired', onExpired)
+    }, [])
+
+    const register = async (data) => {
         await authApi.fetchCsrCookie()
         setUser(await authApi.register(data))
     }
 
-    const login = async(data) =>{
+    const login = async (data) => {
         await authApi.fetchCsrCookie()
         setUser(await authApi.login(data))
     }
 
-    const logout = async() =>{
+    const logout = async () => {
         await authApi.logout()
         setUser(null)
     }
@@ -33,7 +39,7 @@ export function AuthProvider({children}){
     /*
     Permite pasar los elementos hijos las propiedades de 'value'
     */
-    return(
+    return (
         <AuthContext.Provider value={{ user, loading, register, login, logout }}>
             {children}
         </AuthContext.Provider>
@@ -41,5 +47,5 @@ export function AuthProvider({children}){
 }
 
 export function useAuth() {
-  return useContext(AuthContext)
+    return useContext(AuthContext)
 }

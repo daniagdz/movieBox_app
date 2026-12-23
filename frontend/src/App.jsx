@@ -9,6 +9,7 @@ import MovieDetail from './pages/MovieDetail'
 import Library from './pages/Library'
 import Lists from './pages/Lists'
 import ListDetail from './pages/ListDetail'
+import Profile from './pages/Profile'
 
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/library" element={<Library />} />
           <Route path="/lists" element={<Lists />} />
           <Route path="/lists/:id" element={<ListDetail />} />
+          <Route path="/profile" element={<Profile />} />
         </Route>
       </Route>
     </Routes>

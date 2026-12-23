@@ -57,7 +57,7 @@ export default function Home() {
 
         {lists.length === 0 ? (
           <p className={styles.lists__empty}>
-            Aún no tienes listas. <Link to="/lists">Crea una</Link>.
+            Aún no tienes listas. <Link className={styles.createLink} to="/lists">Crea una</Link>.
           </p>
         ) : (
           <ul className={styles.lists__grid}>

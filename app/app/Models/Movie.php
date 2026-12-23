@@ -27,7 +27,7 @@ class Movie extends Model
     public function users(){
         return(
             $this->belongsToMany(User::class, 'movie_user')
-                ->withPivot(['wathced', 'liked', 'watchlisted', 'rating', 'review'])
+                ->withPivot(['watched', 'liked', 'watchlisted', 'rating', 'review'])
                 ->withTimestamps()
         );
     }

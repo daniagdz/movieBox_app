@@ -65,7 +65,7 @@ export default function AddToList({ tmdbId }) {
                     {!lists && !error && <LoadingSpinner />}
 
                     {lists && lists.length === 0 && (
-                        <p>Aún no tienes listas. <Link to="/lists">Crea una</Link>.</p>
+                        <p>Aún no tienes listas. <Link className={styles.createLink} to="/lists">Crea una</Link>.</p>
                     )}
 
                     <ul className={styles.list}>
