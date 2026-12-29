@@ -49,6 +49,13 @@ export default function Layout() {
             <main className="container">
                 <Outlet />
             </main>
+
+            <footer className={styles.footer}>
+                <p>
+                    Esta aplicación usa TMDB y las API de TMDB, pero no está
+                    avalada, certificada ni aprobada por TMDB.
+                </p>
+            </footer>
         </>
     )
 }

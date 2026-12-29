@@ -83,6 +83,16 @@
 }
 
 
+.footer{
+    display: flex;
+    flex-direction: row;
+
+    
+    align-items: center;
+    justify-content: center;
+}
+
+
 /* ===== Responsive ===== */
 @media (max-width: 900px) {
     .topbar__container {
