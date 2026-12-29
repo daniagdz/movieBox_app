@@ -48,4 +48,45 @@ class TmdbApiService{
         );
     }
 
+    public function getTopRated(int $page = 1): array{
+        return(
+            Cache::remember(
+                "tmdb:top_rated:$page",
+                now()->addDay(),
+                fn() => $this->get('/movie/top_rated', ['page' => $page])
+            )
+        );
+    }
+
+    public function getRecommendations(int $tmdbId): array{
+        return(
+            Cache::remember(
+                "tmbd:recommendations:$tmdbId",
+                now()->addDay(),
+                fn() => $this->get("/movie/$tmdbId/recommendations")
+            )
+        );
+    }
+
+    public function discoverMovies(array $params): array{
+        ksort($params);
+        return(
+            Cache::remember(
+                'tmdb:discover' . md5(json_encode($params)),
+                now()->addDay(),
+                fn() => $this->get('/discover/movie', $params)
+            )
+        );
+    }
+
+    public function getGenres(): array{
+        return(
+            Cache::remember(
+                'tmdb:genres',
+                now()->addDay(),
+                fn() => $this->get('genre/movie/list')
+            )
+        );
+    }
+
 }

@@ -1,15 +1,16 @@
 import MovieCard from "./MovieCard"
 import { Link } from "react-router-dom"
+import { posterUrl } from "../utils/image"
 
 export default function MovieRow({ title, movies, moreTo }) {
 
     return (
         <>
-            <section>
+            <section className="movieRow">
                 <h2>
                     {title}
                 </h2>
-                <Link to={moreTo}>Ver todas</Link>
+                {moreTo && <Link to={moreTo}>Ver todas</Link>}
 
                 {movies.length === 0 ? (
                     <p>No hay información en el menú</p>
@@ -18,13 +19,12 @@ export default function MovieRow({ title, movies, moreTo }) {
                     <div className="gridList">
                         {movies.map((m) => (
                             <MovieCard key={m.id} tmdbId={m.tmdb_id} title={m.title}
-                                year={m.release_date?.slice(0, 4)} poster={m.poster_url}
-                                rating={m.state?.rating} />
+                                year={m.release_date?.slice(0, 4)}
+                                poster={m.poster_url ?? posterUrl(m.poster_path)}
+                                rating={m.state?.rating ?? m.rating} />
                         ))}
                     </div>
                 )}
-
-                
             </section>
         </>
     )

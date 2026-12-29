@@ -6,6 +6,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TmdbController;
 use App\Http\Controllers\UserMovieController;
 use App\Http\Controllers\MovieListController;
+use App\Http\Controllers\DiscoverController;
+
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('login', [AuthController::class, 'login']);
@@ -14,7 +16,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', fn(Request $request) => $request->user());
 
-    
 
     Route::get('/tmdb/search', [TmdbController::class, 'search']);
     Route::get('/tmdb/movies/{tmdbId}', [TmdbController::class, 'show'])->whereNumber('tmdbId');
@@ -32,4 +33,11 @@ Route::middleware('auth:sanctum')->group(function () {
         ->whereNumber('list');
     Route::delete('/lists/{list}/movies/{tmdbId}', [MovieListController::class, 'removeMovie'])
         ->whereNumber(['list', 'tmdbId']);
+
+
+    Route::get('/discover/for-you', [DiscoverController::class, 'forYou']);
+    Route::get('/discover/by-genres', [DiscoverController::class, 'byGenres']);
+    Route::get('/discover/top-app', [DiscoverController::class, 'topApp']);
+    Route::get('/discover/top-tmdb', [DiscoverController::class, 'topTmdb']);
+    Route::get('/discover/recent-tmdb', [DiscoverController::class, 'recentTmdb']);
 });

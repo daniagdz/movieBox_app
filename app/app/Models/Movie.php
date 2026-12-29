@@ -6,10 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Movie extends Model
 {
-    protected $fillable = ['tmdb_id', 'title', 'release_date', 'poster_path'];
+    protected $fillable = ['tmdb_id', 'title', 'release_date', 'poster_path', 'genre_ids'];
 
     protected function casts(): array {
-        return [ 'release_date' => 'date'];
+        return [ 
+            'release_date' => 'date',
+            'genre_ids' => 'array',
+            ];
     }
 
     /*

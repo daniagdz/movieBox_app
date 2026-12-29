@@ -109,6 +109,10 @@ button[aria-pressed='true'] {
     margin: 1rem 0 1.5rem;
 }
 
+.movieRow {
+    margin-bottom: 6rem;
+}
+
 .card {
     display: flex;
     flex-direction: column;

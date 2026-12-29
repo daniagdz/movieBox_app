@@ -25,7 +25,7 @@ export default function Search() {
             <div className='gridList'>
                 {results?.map((m) => (
                     <MovieCard key={m.id} tmdbId={m.id} title={m.title}
-                        year={m.release_Date?.slice(0, 4)} poster={posterUrl(m.poster_path)}
+                        year={m.release_date?.slice(0, 4)} poster={posterUrl(m.poster_path)}
                     />
                 ))}
             </div>

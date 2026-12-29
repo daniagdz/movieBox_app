@@ -60,8 +60,17 @@
     flex-shrink: 0;
 }
 
-.topbar__user span {
+.userLink {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
     white-space: nowrap;
+    margin-right: 2rem;
+}
+
+.userLink svg {
+    display: block;
+    flex-shrink: 0;
 }
 
 .topbar__user a {

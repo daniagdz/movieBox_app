@@ -5,7 +5,7 @@ import { getLibrary } from '../api/movies'
 import { getLists } from '../api/lists'
 import MovieRow from '../components/MovieRow'
 import LoadingSpinner from '../components/LoadingSpinner'
-import styles from './Home.module.css'
+import styles from './Profile.module.css'
 
 export default function Profile() {
   const { user } = useAuth()
