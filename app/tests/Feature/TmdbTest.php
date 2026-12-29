@@ -188,4 +188,14 @@ class TmdbTest extends TestCase
             ->assertStatus(502)
             ->assertJson(['message' => 'El servicio de películas no está disponible.']);
     }
+
+    public function test_tmdb_connection_failure_returns_502(): void
+    {
+        Http::fake(fn() => throw new \Illuminate\Http\Client\ConnectionException('sin red'));
+
+        $this->actingAs(User::factory()->create())
+            ->getJson('/api/tmdb/search?query=matrix')
+            ->assertStatus(502)
+            ->assertJson(['message' => 'El servicio de películas no está disponible.']);
+    }
 }
