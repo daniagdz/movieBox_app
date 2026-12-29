@@ -123,14 +123,29 @@ class DiscoverService
 
 
 
+    //====== FUNCIONES PUBLICAS ======
 
+    private const TMDB_MIN_VOTES = 1000;
+    private const TMDB_POOL_PAGES = 3;
 
 
     public function topRatedTmdb(int $limit = 12): array
     {
-        return (
-            $this->mapTmdb($this->tmdb->getTopRated()['results'] ?? [], $limit)
-        );
+        $results = [];
+
+        for ($page = 1; $page <= self::TMDB_POOL_PAGES; $page++) {
+            $response = $this->tmdb->discoverMovies([
+                'sort_by' => 'vote_average.desc',
+                'vote_count.gte' => self::TMDB_MIN_VOTES,
+                'page' => $page,
+            ]);
+
+            $results = array_merge($results, $response['results'] ?? []);
+        }
+
+        shuffle($results);
+
+        return $this->mapTmdb($results, $limit);
     }
 
     public function topRatedRecent(int $limit = 12, int $months = self::RECENT_MONTHS): array
@@ -138,7 +153,7 @@ class DiscoverService
         $results = $this->tmdb->discoverMovies([
             //parametros que espera la API de TMDB
             'sort_by' => 'vote_average.desc',
-            'vote_count.gte' => 100,
+            'vote_count.gte' => 1000,
             'primary_release_date.gte' => now()->subMonths($months)->toDateString(),
             'primary_release_date.lte' => now()->toDateString(),
 
@@ -216,6 +231,7 @@ class DiscoverService
         }
 
         $ranked = array_values($candidates);
+
         usort($ranked, function ($a, $b) {
             if ($a['count'] != $b['count']) {
                 return $b['count'] - $a['count'];
@@ -224,13 +240,19 @@ class DiscoverService
             $ratingA = $a['movie']['vote_average'] ?? 0;
             $ratingB = $b['movie']['vote_average'] ?? 0;
 
-            return ($ratingB <=> $ratingA);
+            return $ratingB <=> $ratingA;
         });
+
+        // Nos quedamos con las 30 mejores candidatas
+        $pool = array_slice($ranked, 0, 30);
+
+        // Mezclamos las candidatas
+        shuffle($pool);
 
         return [
             'data' => array_map(
                 fn($c) => $this->fromTmdb($c['movie']),
-                array_slice($ranked, 0, $limit)
+                array_slice($pool, 0, $limit)
             ),
             'seeds' => $seeds->count(),
         ];
@@ -252,21 +274,35 @@ class DiscoverService
 
         $perGenre = [];
         foreach ($genreIds as $genreId) {
-            try {
-                $results = $this->tmdb->discoverMovies([
-                    'with_genres' => $genreId,
-                    'sort_by' => 'vote_average.desc',
-                    'vote_count.gte' => 500,
 
-                ])['results'] ?? [];
+            $results = [];
+
+            try {
+                for ($page = 1; $page <= self::TMDB_POOL_PAGES; $page++) {
+                    $response = $this->tmdb->discoverMovies([
+                        'with_genres' => $genreId,
+                        'sort_by' => 'vote_average.desc',
+                        'vote_count.gte' => 800,
+                        'page' => $page,
+                    ]);
+
+                    $results = array_merge(
+                        $results,
+                        $response['results'] ?? []
+                    );
+                }
             } catch (RequestException | ConnectionException) {
                 $results = [];
             }
 
-            $perGenre[] = array_values(array_filter(
+            $genreMovies = array_values(array_filter(
                 $results,
                 fn($m) => isset($m['id'], $m['title']) && !isset($seen[$m['id']])
             ));
+
+            shuffle($genreMovies);
+
+            $perGenre[] = $genreMovies;
         }
 
         $data = [];
@@ -326,7 +362,7 @@ class DiscoverService
             }
         }
 
-        arsort($counts); // estable desde PHP 8: los empates conservan el orden de aparición
+        arsort($counts);
 
         return array_slice(array_keys($counts), 0, self::GENRE_COUNT);
     }
