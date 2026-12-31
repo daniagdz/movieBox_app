@@ -4,6 +4,9 @@ namespace App\Services;
 
 use App\Models\Movie;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\Collection;
 
 /*
 Clase encargada de sincronizar la BD con la API de TMDB
@@ -81,5 +84,32 @@ class MovieService
             'average' => $stats->count > 0 ? round((float) $stats->average, 2) : null,
             'count' => (int) $stats->count,
         ];
+    }
+
+    /*
+    Completa genre_ids en las películas que aún no los tienen (importadas antes de existir la
+    columna). $budget limita las llamadas a TMDB por petición; el resto se completa en
+    las siguientes. Cada película cuesta una única llamada en toda su vida.
+    */
+    public function fillMissingGenres(Collection $movies, int $budget = 10): void{
+        foreach($movies as $movie){
+            if($movie->genre_ids !== null){
+                continue;
+            }
+
+            if($budget <= 0){
+                break;
+            }
+
+            $budget--;
+
+            try{
+                $data = $this->tmdb->getMovie($movie->tmdb_id);
+                $movie->update(['genre_ids' => collect($data['genres'] ?? [])->pluck('id')->all()]);
+            
+            }catch(RequestException | ConnectionException){
+
+            }
+        }
     }
 }

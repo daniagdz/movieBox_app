@@ -7,6 +7,7 @@ use App\Http\Controllers\TmdbController;
 use App\Http\Controllers\UserMovieController;
 use App\Http\Controllers\MovieListController;
 use App\Http\Controllers\DiscoverController;
+use App\Http\Controllers\StatsController;
 
 
 Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:register');
@@ -40,4 +41,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/discover/top-app', [DiscoverController::class, 'topApp']);
     Route::get('/discover/top-tmdb', [DiscoverController::class, 'topTmdb']);
     Route::get('/discover/recent-tmdb', [DiscoverController::class, 'recentTmdb']);
+
+    Route::get('/stats', [StatsController::class, 'show']);
 });

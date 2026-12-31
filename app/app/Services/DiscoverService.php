@@ -7,6 +7,7 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\DB;
 
+
 class DiscoverService
 {
     private const SEED_LIMIT = 5;          // películas "semilla" para forUser
@@ -16,7 +17,7 @@ class DiscoverService
     private const GENRE_SAMPLE = 20;       // últimas películas vistas que se analizan
     private const GENRE_BACKFILL = 10;     // máx. de películas a completar con TMDB por petición
 
-    public function __construct(private TmdbApiService $tmdb) {}
+    public function __construct(private TmdbApiService $tmdb, private MovieService $movies) {}
 
 
     private function seenIds(User $user): array
@@ -44,12 +45,14 @@ class DiscoverService
     private function mapTmdb(array $results, int $limit): array
     {
         $movies = [];
+        $ids = [];
 
         foreach ($results as $movie) {
-            if (!isset($movie['id']) || !isset($movie['title'])) {
+            if (!isset($movie['id']) || !isset($movie['title']) || isset($ids[$movie['id']])) {
                 continue;
             }
 
+            $ids[$movie['id']] = true;
             $movies[] = $this->fromTmdb($movie);
 
             if (count($movies) >= $limit) {
@@ -85,20 +88,10 @@ class DiscoverService
             ->limit(self::GENRE_SAMPLE)
             ->get();
 
-        $budget = self::GENRE_BACKFILL;
+        $this->movies->fillMissingGenres($recent, self::GENRE_BACKFILL);
         $counts = [];
 
         foreach ($recent as $movie) {
-            if ($movie->genre_ids === null && $budget > 0) {
-                $budget--;
-                try {
-                    $data = $this->tmdb->getMovie($movie->tmdb_id);
-                    $movie->update(['genre_ids' => collect($data['genres'] ?? [])->pluck('id')->all()]);
-                } catch (RequestException | ConnectionException) {
-                    continue;
-                }
-            }
-
             foreach ($movie->genre_ids ?? [] as $id) {
                 $counts[$id] = ($counts[$id] ?? 0) + 1;
             }
