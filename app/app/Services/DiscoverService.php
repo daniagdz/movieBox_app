@@ -328,35 +328,4 @@ class DiscoverService
         ];
     }
 
-    private function topGenreIds(User $user): array
-    {
-        $recent = $user->movies()
-            ->wherePivot('watched', true)
-            ->orderByDesc('movie_user.updated_at')
-            ->limit(self::GENRE_SAMPLE)
-            ->get();
-
-        $budget = self::GENRE_BACKFILL;
-        $counts = [];
-
-        foreach ($recent as $movie) {
-            if ($movie->genre_ids === null && $budget > 0) {
-                $budget--;
-                try {
-                    $data = $this->tmdb->getMovie($movie->tmdb_id);
-                    $movie->update(['genre_ids' => collect($data['genres'] ?? [])->pluck('id')->all()]);
-                } catch (RequestException | ConnectionException) {
-                    continue;
-                }
-            }
-
-            foreach ($movie->genre_ids ?? [] as $id) {
-                $counts[$id] = ($counts[$id] ?? 0) + 1;
-            }
-        }
-
-        arsort($counts);
-
-        return array_slice(array_keys($counts), 0, self::GENRE_COUNT);
-    }
 }

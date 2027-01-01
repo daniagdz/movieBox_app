@@ -69,3 +69,189 @@
 .createLink:hover {
     color: var(--accent-hover);
 }
+
+
+/* ===== Cabecera ===== */
+.header {
+    margin-bottom: 1.5rem;
+}
+
+.header__meta {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+}
+
+/* ===== Tarjetas de totales ===== */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+}
+
+.statCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.statCard__value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--data-col2);
+}
+
+.statCard__label {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* ===== Paneles ===== */
+.panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.panel {
+    margin-bottom: 1rem;
+    padding: 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.panel__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.panel__title {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+}
+
+.panel__head .panel__title {
+    margin: 0;
+}
+
+.average {
+    margin: 0;
+}
+
+.average__value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--data-col2);
+}
+
+.average__unit {
+    color: var(--muted);
+}
+
+.note {
+    margin: 1rem 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.empty {
+    color: var(--muted);
+}
+
+/* ===== Histograma de notas ===== */
+.ratingChart {
+    display: flex;
+    align-items: stretch;
+    gap: 0.4rem;
+    height: 180px;
+}
+
+.ratingChart__col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ratingChart__area {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.ratingChart__count {
+    height: 1.4rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.ratingChart__bar {
+    width: 100%;
+    min-height: 2px;
+    background: var(--data-col1);
+    border-radius: 4px 4px 0 0;
+}
+
+.ratingChart__label {
+    margin-top: 0.3rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* ===== Barras horizontales (géneros y décadas) ===== */
+.barList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.barList__row {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr 2rem;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.barList__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+.barList__track {
+    height: 10px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.barList__fill {
+    display: block;
+    height: 100%;
+    background: var(--data-col2);
+    border-radius: 999px;
+}
+
+.barList__count {
+    text-align: right;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
